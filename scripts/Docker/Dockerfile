@@ -1,6 +1,6 @@
 ARG PythonTag="3.6.15-buster"
 
-FROM openjdk:11 as SwaggerRunner
+FROM eclipse-temurin:11-jdk as SwaggerRunner
 ARG CodegenVersion="2.4.25"
 RUN wget https://repo1.maven.org/maven2/io/swagger/swagger-codegen-cli/$CodegenVersion/swagger-codegen-cli-$CodegenVersion.jar -O swagger-codegen-cli.jar
 RUN java -jar ./swagger-codegen-cli.jar generate \
@@ -74,7 +74,7 @@ ENV SUBSYSTEM_CACHE_LASTSHIP_TTL=""
 ENV CRON_SYNCCONTACTS=""
 ENV INSIGHT_ADMINS=""
 ENV 8BALL_RESPONSES=""
-ENV ZK_REDISQ_URL="https://redisq.zkillboard.com/listen.php"
+ENV ZK_REDISQ_URL="https://zkillredisq.stream/listen.php"
 ENV ZK_WS_URL="wss://zkillboard.com/websocket/"
 ENV ZK_ID_RESET=""
 ENV REIMPORT_LOCATIONS_MINUTES=""
